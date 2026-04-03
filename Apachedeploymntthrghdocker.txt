@@ -1,0 +1,33 @@
+APACHE(httpd) deployment through docker:
+
+sterp1:-create a dockerfile and insert below command:-
+$ vi Dockerfile 
+
+FROM docker.io/redhat/ubi9
+RUN yum install httpd -y && yum install wget -y && yum install zip -y
+RUN wget https://raw.githubusercontent.com/harikrishnacheruku866/AWS-DevOps-material/main/2025-DevOps%20Notes/Edukate-1.0.0.zip
+RUN unzip Edukate-1.0.0.zip -d /mnt
+RUN cp -rvf /mnt/Edukate-1.0.0/* /var/www/html
+EXPOSE 80
+CMD ["httpd","-D","FOREGROUND"]
+
+step2:-build the docker image
+
+$ docker build -t <image-name> .
+eg: docker build -t apache .
+
+step3:give a tag name for that
+
+$ docker tag apahce meddlasaikumar/apache:latest
+
+step4:check it is working or not
+
+$ docker ps -a
+
+step4:-deploy on the server
+
+$ docker run -d -p 80:80 meddlasaikumar/apache:latest
+
+check in the browser
+if it is launched by local machine(vm):-http://localvm-ip-address:portnumber:-http://192.168.56.105:80/
+if it is launched by ec2-vm: http://ec2-vm-public-ip:80/

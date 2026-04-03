@@ -1,0 +1,35 @@
+Reactapp by using docker
+------------------------
+step1:-create a docker file
+
+$ vi Dockerfile
+enter below command:
+FROM docker.io/redhat/ubi9
+
+RUN yum install nodejs npm -y
+
+RUN npm install -g create-react-app
+
+RUN create-react-app myreactapp
+
+WORKDIR /myreactapp
+
+EXPOSE 3000
+
+CMD ["npm","start"]
+
+and save and close it :wq!
+
+step2:-build the docker images
+
+$ docker build -t reactapp .
+
+step3:- run the docker image to get docker container
+
+$ docker run -d -p 3000:3000 reactapp
+
+step4:-check wheather it is runnig or not
+
+$ docker ps -
+
+open the webbrowser and enter local-vm-id with port num like http://192.168.56.105:3000
